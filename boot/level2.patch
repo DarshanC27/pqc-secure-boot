@@ -1,0 +1,21 @@
+--- a/src/sign.c
++++ b/src/sign.c
+@@ -41,6 +41,7 @@
+  */
+ 
+ #include "sign.h"
++#include "hardening.h" /* PQCLAB LEVEL 2 */
+ #include "cbmc.h"
+ #include "ct.h"
+ #include "debug.h"
+@@ -1374,6 +1375,10 @@
+ 
+   cmp = mld_ct_memcmp(c, c2, MLDSA_CTILDEBYTES);
+ 
++  /* PQCLAB LEVEL 2: compare again, twice, in two different ways, and leave proof. */
++  pqclab_compare_forward(c, c2);
++  pqclab_compare_backward(c2, sig);
++
+   /* Declassify the result of the verification. */
+   MLD_CT_TESTING_DECLASSIFY(&cmp, sizeof(cmp));
+ 

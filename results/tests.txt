@@ -1,0 +1,145 @@
+18 passed, 0 failed, 0 skipped
+PASS  test_harness.py      SkipFault                                  25.3 s
+PASS  test_harness.py      NoFault                                    57.8 s
+PASS  test_harness.py      ZeroFault                                  37.0 s
+PASS  test_harness.py      Classifier                                 18.8 s
+PASS  test_harness.py      KnownWeakness                              30.9 s
+PASS  test_harness.py      Repeatable                                 24.7 s
+PASS  test_protections.py  Protections.test_level1_O0                 22.5 s
+PASS  test_protections.py  Protections.test_level1_O2                 13.8 s
+PASS  test_protections.py  Protections.test_level1_Os                  7.8 s
+PASS  test_protections.py  Protections.test_level2_O0                 15.8 s
+PASS  test_protections.py  Protections.test_level2_O2                  7.4 s
+PASS  test_protections.py  Protections.test_level2_Os                  5.3 s
+PASS  test_boot.py         NoFaults.test_second_opinion                1.3 s
+PASS  test_boot.py         NoFaults.test_every_level_and_setting     201.4 s
+
+===== test_harness.py SkipFault
+test_bootloader_decision_code (__main__.SkipFault.test_bootloader_decision_code) ... ok
+test_conditional_blocks (__main__.SkipFault.test_conditional_blocks) ... ok
+test_stage1_every_step (__main__.SkipFault.test_stage1_every_step) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 22.008s
+
+OK
+
+===== test_harness.py NoFault
+test_every_step_of_the_block_program (__main__.NoFault.test_every_step_of_the_block_program)
+Stop at every instruction, inside conditional blocks too, and go on by hand. ... ok
+test_stopping_and_going_on_changes_nothing (__main__.NoFault.test_stopping_and_going_on_changes_nothing)
+A run that is stopped anywhere, saved, moved to another emulator and continued ends the same way. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 53.270s
+
+OK
+
+===== test_harness.py ZeroFault
+test_register_is_zero_and_nothing_else_changes (__main__.ZeroFault.test_register_is_zero_and_nothing_else_changes) ... ok
+test_zero_inside_conditional_blocks (__main__.ZeroFault.test_zero_inside_conditional_blocks)
+Compare with really overwriting the instruction by "move 0 into the register". ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 28.609s
+
+OK
+
+===== test_harness.py Classifier
+test_every_ending (__main__.Classifier.test_every_ending) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 15.608s
+
+OK
+
+===== test_harness.py KnownWeakness
+test_final_branch_of_level0 (__main__.KnownWeakness.test_final_branch_of_level0)
+The harness must be able to see a failure: skip the last conditional branch and the bad image starts. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 26.362s
+
+OK
+
+===== test_harness.py Repeatable
+test_same_seed_same_results (__main__.Repeatable.test_same_seed_same_results) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 21.808s
+
+OK
+
+===== test_protections.py Protections.test_level1_O0
+test_level1_O0 (__main__.Protections.test_level1_O0) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 19.832s
+
+OK
+
+===== test_protections.py Protections.test_level1_O2
+test_level1_O2 (__main__.Protections.test_level1_O2) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.508s
+
+OK
+
+===== test_protections.py Protections.test_level1_Os
+test_level1_Os (__main__.Protections.test_level1_Os) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.846s
+
+OK
+
+===== test_protections.py Protections.test_level2_O0
+test_level2_O0 (__main__.Protections.test_level2_O0) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 13.840s
+
+OK
+
+===== test_protections.py Protections.test_level2_O2
+test_level2_O2 (__main__.Protections.test_level2_O2) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.080s
+
+OK
+
+===== test_protections.py Protections.test_level2_Os
+test_level2_Os (__main__.Protections.test_level2_Os) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.147s
+
+OK
+
+===== test_boot.py NoFaults.test_second_opinion
+test_second_opinion (__main__.NoFaults.test_second_opinion)
+OpenSSL, through Python's cryptography package, must agree about every image. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+OK
+
+===== test_boot.py NoFaults.test_every_level_and_setting
+  level0-O0: good image started, 121 altered images refused
+  level0-O2: good image started, 121 altered images refused
+  level0-Os: good image started, 121 altered images refused
+  level1-O0: good image started, 121 altered images refused
+  level1-O2: good image started, 121 altered images refused
+  level1-Os: good image started, 121 altered images refused
+  level2-O0: good image started, 121 altered images refused
+  level2-O2: good image started, 121 altered images refused
+  level2-Os: good image started, 121 altered images refused
+test_every_level_and_setting (__main__.NoFaults.test_every_level_and_setting) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 200.184s
+
+OK

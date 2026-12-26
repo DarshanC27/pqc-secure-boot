@@ -1,0 +1,20 @@
+{
+ "note": "Third version of the bootloader, level 1 at -O0: storing the library's answer could be skipped, and the old stack value there happened to be 0 (valid).",
+ "build": "level1-O0",
+ "tested": 51528,
+ "accepted": 62,
+ "in_bootloader": [
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "step": 8508757,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x0800012c",
+   "insn": "str r0, [r7, #0x1c]",
+   "func": "boot_main",
+   "file": "boot/boot_hardened.c",
+   "line": 51
+  }
+ ]
+}

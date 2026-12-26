@@ -1,0 +1,1028 @@
+{
+ "note": "First run of the decision-code campaign, before the startup code of levels 1 and 2 was fixed. Places in the signature library are held back and only counted.",
+ "counts": [
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 3
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 43
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "outcome": "hung",
+   "n": 1
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 52
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 67
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 18818
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 32461
+  },
+  {
+   "build": "level0-O2",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 1
+  },
+  {
+   "build": "level0-O2",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 20
+  },
+  {
+   "build": "level0-O2",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 32
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 22
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 2787
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 8106
+  },
+  {
+   "build": "level0-Os",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 17
+  },
+  {
+   "build": "level0-Os",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 37
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 20
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 2903
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 8412
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 1
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 60
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "outcome": "hung",
+   "n": 1
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 94
+  },
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 62
+  },
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 18812
+  },
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 32498
+  },
+  {
+   "build": "level1-O2",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 1
+  },
+  {
+   "build": "level1-O2",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 21
+  },
+  {
+   "build": "level1-O2",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 72
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 20
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 2788
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 8142
+  },
+  {
+   "build": "level1-Os",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 19
+  },
+  {
+   "build": "level1-Os",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 75
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "outcome": "accepted",
+   "n": 19
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 2903
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 8447
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 1
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 68
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "outcome": "hung",
+   "n": 1
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 128
+  },
+  {
+   "build": "level2-O0",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 19375
+  },
+  {
+   "build": "level2-O0",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 34412
+  },
+  {
+   "build": "level2-O2",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 1
+  },
+  {
+   "build": "level2-O2",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 33
+  },
+  {
+   "build": "level2-O2",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 89
+  },
+  {
+   "build": "level2-O2",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 2907
+  },
+  {
+   "build": "level2-O2",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 8805
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "outcome": "accepted",
+   "n": 2
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "outcome": "crashed",
+   "n": 26
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "outcome": "rejected",
+   "n": 82
+  },
+  {
+   "build": "level2-Os",
+   "region": "decision",
+   "outcome": "crashed",
+   "n": 3004
+  },
+  {
+   "build": "level2-Os",
+   "region": "decision",
+   "outcome": "rejected",
+   "n": 9109
+  }
+ ],
+ "accepted": [
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "step": 10,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x80000c0",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "step": 14,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x080000c6",
+   "insn": "bl #0x8000040",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "step": 15,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000040",
+   "insn": "push {r7, lr}",
+   "func": "image_is_valid",
+   "file": "boot/boot_level0.c",
+   "line": 6
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "step": 8508722,
+   "kind": "zero",
+   "reg": "r3",
+   "address": "0x080000a0",
+   "insn": "mov r3, r0",
+   "func": "image_is_valid",
+   "file": "boot/boot_level0.c",
+   "line": 15
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "step": 8508725,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x080000a8",
+   "insn": "movne r3, #0",
+   "func": "image_is_valid",
+   "file": "boot/boot_level0.c",
+   "line": 16
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "step": 8508727,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x080000ac",
+   "insn": "mov r0, r3",
+   "func": "image_is_valid",
+   "file": "boot/boot_level0.c",
+   "line": 17
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "step": 8508732,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x080000cc",
+   "insn": "cmp r3, #0",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "step": 8508733,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x080000ce",
+   "insn": "beq #0x80000d6",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level0-O2",
+   "region": "before",
+   "step": 5,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x8000044",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2339251,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2340045,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2340863,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2341657,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2344754,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2344804,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2344854,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2344928,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2345529,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2345808,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x080022c6",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2345812,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000086",
+   "insn": "cmp r0, #0",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "step": 2345813,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000088",
+   "insn": "bne #0x8000058",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2114639,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2115434,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2116253,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2117048,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2120147,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2120199,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2120250,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2120325,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2120929,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2121210,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001bc4",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "step": 2121215,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000072",
+   "insn": "cbnz r0, #0x800007a",
+   "func": "boot_main",
+   "file": "boot/boot_level0.c",
+   "line": 21
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "step": 10,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x8000098",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "step": 8508757,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000114",
+   "insn": "str r0, [r7, #0x1c]",
+   "func": "boot_main",
+   "file": "boot/boot_hardened.c",
+   "line": 51
+  },
+  {
+   "build": "level1-O2",
+   "region": "before",
+   "step": 5,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x8000040",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2339278,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2340072,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2340890,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2341684,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2344781,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2344831,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2344881,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2344955,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2345556,
+   "kind": "zero",
+   "reg": "r4",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "step": 2345835,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08002382",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2114665,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2115460,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2116279,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2117074,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2120173,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2120225,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2120276,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2120351,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2120955,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "step": 2121236,
+   "kind": "zero",
+   "reg": "r5",
+   "address": "0x08001c7c",
+   "insn": "pop {r4, r5, pc}",
+   "func": "memset",
+   "file": "boot/libc_min.c",
+   "line": 40
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "step": 30,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x8000098",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level2-O2",
+   "region": "before",
+   "step": 17,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x08000028",
+   "insn": "bl #0x8000040",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 16
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "step": 7,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x0800001c",
+   "insn": "b #0x8000010",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 12
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "step": 11,
+   "kind": "skip",
+   "reg": "",
+   "address": "0x0800001c",
+   "insn": "b #0x8000010",
+   "func": "reset_handler",
+   "file": "boot/startup.c",
+   "line": 12
+  }
+ ],
+ "held_back": 161
+}

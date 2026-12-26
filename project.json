@@ -1,0 +1,31 @@
+{
+  "id": "P01",
+  "slug": "pqc-secure-boot",
+  "title": "Post-quantum secure boot, tested one fault at a time",
+  "tagline": "A bootloader that checks an ML-DSA-44 signature, broken one instruction at a time in an emulator",
+  "question": "Can one skipped instruction get bad firmware started?",
+  "answer": "Yes. With no protection, 70, 23 and 20 single faults worked (-O0, -O2 and -Os). Hardening only the bootloader left 62, 20 and 19, because the signature library underneath has no protection against faults. Checking the end of the signature calculation again brought it to zero in all three builds.",
+  "headline": [
+    {"value": "70 to 0", "label": "single faults that got bad firmware started, before and after full protection (-O0)"},
+    {"value": "225,979", "label": "runs in the start-up and decision code: every instruction, in nine builds"},
+    {"value": "0.022%", "label": "more instructions for full protection at -O2"}
+  ],
+  "steps": [
+    "The ARM compiler builds the bootloader at three levels of protection, with three settings each",
+    "The signer makes one good image and 121 altered ones",
+    "The real Cortex-M4 machine code runs in an emulator, from snapshots",
+    "The fault model skips one instruction or sets one result to zero",
+    "The run ends: image started, refused, crashed or hung",
+    "Every run is saved with its line of C, and a heat map shows where faults work",
+    "The weak spots are fixed, and everything runs again"
+  ],
+  "stack": ["C", "Python 3.13", "arm-none-eabi-gcc 14.2", "Unicorn 2.1.4", "Capstone 5.0.9", "SQLite", "Docker"],
+  "algorithms": ["ML-DSA-44", "SHAKE256"],
+  "standards": ["FIPS 204"],
+  "limits": [
+    "An emulator is a model of a real fault. No real board was used.",
+    "Only one fault happens in each start-up. Two well-timed faults could beat level 2.",
+    "The zeros belong to these exact builds. Another compiler version can undo a protection."
+  ],
+  "tests": {"passed": 18, "failed": 0, "skipped": 0, "command": "python run.py tests", "date": "2026-12-26"}
+}

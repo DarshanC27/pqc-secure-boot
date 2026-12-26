@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure boot fault results</title>
+<style>
+:root { color-scheme: light; --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink2: #5c5c5c; --line: #e7e7e7; --axis: #c2c2c2; --link: #1b64be;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --h0: #f2f2f2; --h1: #cce3fd; --h2: #9dc8f7; --h3: #6aabf1; --h4: #2370cd; --h5: #0f4a96; --t0: #6a6a6a; --t1: #191919; --t2: #191919; --t3: #191919; --t4: #fff; --t5: #fff; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #a6a6a6; --line: #303030; --axis: #474747; --link: #84b9f3;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --h0: #242424; --h1: #0e3d7e; --h2: #1757ac; --h3: #2370cd; --h4: #6aabf1; --h5: #cce3fd; --t0: #9c9c9c; --t1: #fff; --t2: #fff; --t3: #fff; --t4: #0b0b0b; --t5: #0b0b0b; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin-bottom: 26px; } nav b { font-weight: 600; margin-right: auto; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.3; margin: 44px 0 6px; }
+h3 { font-size: 16px; margin: 0 0 10px; }
+p { margin: 0 0 12px; max-width: 74ch; }
+.lead { font-size: 19px; line-height: 1.5; }
+.sub, .note { color: var(--ink2); }
+.note { font-size: 14px; }
+a { color: var(--link); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 14px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--ink2); margin-bottom: 14px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.bar { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+.track { display: flex; align-items: center; height: 26px; border-left: 1px solid var(--axis); }
+.seg { height: 20px; margin-right: 2px; border: 0; padding: 0; min-width: 4px; cursor: default; }
+.seg:last-of-type { border-radius: 0 4px 4px 0; }
+.track b { margin-left: 6px; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--ink2); font-weight: 600; }
+tbody th { font-weight: 500; white-space: nowrap; }
+details { margin-top: 12px; } summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.heat { table-layout: fixed; min-width: 820px; } .heat th, .heat td { border: 0; padding: 2px; text-align: center; }
+.heat th:first-child { width: 232px; text-align: left; padding-right: 10px; }
+.heat thead th { font-size: 13px; padding: 2px 2px 6px; }
+.heat tbody th { font: 13px/1.3 ui-monospace, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; }
+.heat .gap { padding-left: 12px; }
+.heat th, .heat td { vertical-align: middle; }
+.nb { white-space: nowrap; }
+.heat button { width: 100%; height: 34px; border: 0; border-radius: 5px; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+.heat button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.heat .none { color: var(--ink2); font-size: 12px; }
+button:focus-visible, .seg:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.scale { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; color: var(--ink2); margin: 0 0 10px; }
+.scale span { padding: 3px 10px; border-radius: 4px; }
+.code { font: 13px/1.5 ui-monospace, Consolas, monospace; } .code th, .code td { padding: 1px 8px; border: 0; vertical-align: top; }
+.code thead th { font: 600 13px system-ui, sans-serif; padding-bottom: 6px; }
+.code td:nth-child(4) { text-align: left; white-space: pre; } .code td:nth-child(5) { text-align: left; min-width: 260px; color: var(--ink2); font-size: 12px; }
+.code td:nth-child(2) { border-radius: 3px; text-align: center; }
+#tip { position: fixed; z-index: 5; pointer-events: none; background: var(--ink); color: var(--page); font-size: 13px; line-height: 1.4; padding: 7px 10px; border-radius: 6px; max-width: 300px; }
+label { font-size: 14px; }
+@media (max-width: 760px) { main { padding: 24px 16px 48px; } h1 { font-size: 27px; } .panels { grid-template-columns: 1fr; gap: 16px; } }
+</style>
+</head>
+<body>
+<main>
+<nav><b>Post-quantum secure boot</b><a href="story.html">The story</a><a href="https://github.com/DarshanC27/pqc-secure-boot">The code</a><a href="https://darshanc27.github.io/post-quantum-lab/">All projects</a></nav>
+<h1>Can one skipped instruction get bad firmware started?</h1>
+<p class="lead">With no protections, 70, 23 and 20 single faults got the bad firmware started (built with <span class="nb">-O0</span>, <span class="nb">-O2</span> and <span class="nb">-Os</span>). Protecting only the bootloader&#x27;s own code left 62, 20 and 19. Protecting the end of the signature check as well brought it to zero in all three builds. </p>
+<p>360,000 runs with random faults inside the signature calculation itself (120,000 different faults, tried at each of the three levels) found none that worked. That doesn&#x27;t prove there are none: for each build and fault type the true rate is probably below 3 in 20,000.</p>
+<p class="sub">An ML-DSA-44 bootloader for a Cortex-M4, run in an emulator. Each run has one fault: an instruction is skipped, or its result becomes zero. The bad image is different firmware with a borrowed signature. The full write-up is in <a href="https://github.com/DarshanC27/pqc-secure-boot/blob/main/REPORT.md">REPORT.md</a>.</p>
+
+<h2>Protecting only the bootloader leaves the library's weak spots</h2>
+<p class="sub">Faults that got the bad image started, out of every possible single fault in the start-up and decision code (225,979 runs over nine builds).</p>
+<div class="box"><div class="legend" id="legend"></div><div class="panels" id="panels"></div>
+<details><summary>Show as a table</summary><div class="scroll"><table class=""><thead><tr><th scope='col'>Build</th><th scope='col'>Faults tested</th><th scope='col'>Wrongly accepted</th><th scope='col'>…in bootloader code</th><th scope='col'>…in the signature library</th><th scope='col'>…in memset</th><th scope='col'>Refused</th><th scope='col'>Crashed</th><th scope='col'>Hung</th></tr></thead><tbody><tr><th scope='row'>Level 0, -O0</th><td>51,445</td><td>70</td><td>8</td><td>62</td><td>0</td><td>32,513</td><td>18,861</td><td>1</td></tr><tr><th scope='row'>Level 0, -O2</th><td>10,968</td><td>23</td><td>3</td><td>10</td><td>10</td><td>8,138</td><td>2,807</td><td>0</td></tr><tr><th scope='row'>Level 0, -Os</th><td>11,389</td><td>20</td><td>1</td><td>9</td><td>10</td><td>8,449</td><td>2,920</td><td>0</td></tr><tr><th scope='row'>Level 1, -O0</th><td>51,549</td><td>62</td><td>0</td><td>61</td><td>1</td><td>32,614</td><td>18,872</td><td>1</td></tr><tr><th scope='row'>Level 1, -O2</th><td>11,057</td><td>20</td><td>0</td><td>10</td><td>10</td><td>8,227</td><td>2,810</td><td>0</td></tr><tr><th scope='row'>Level 1, -Os</th><td>11,479</td><td>19</td><td>0</td><td>9</td><td>10</td><td>8,538</td><td>2,922</td><td>0</td></tr><tr><th scope='row'>Level 2, -O0</th><td>54,006</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34,561</td><td>19,444</td><td>1</td></tr><tr><th scope='row'>Level 2, -O2</th><td>11,847</td><td>0</td><td>0</td><td>0</td><td>0</td><td>8,907</td><td>2,940</td><td>0</td></tr><tr><th scope='row'>Level 2, -Os</th><td>12,239</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9,209</td><td>3,030</td><td>0</td></tr></tbody></table></div></details></div>
+
+<h2>Where the weak spots are</h2>
+<p class="sub">Accepted faults for each C function and build. Choose a cell to see the lines of C behind it. The signature library is one row: other people maintain that code, so the places in it are held back.</p>
+<div class="box">
+<div class="scale" id="scale"></div>
+<p><label><input type="checkbox" id="all"> Also show functions where nothing was accepted</label></p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+<p class="note">A dash means that the function isn't in that part of that build. With -O2 and -Os, the compiler often merges small functions into larger ones.</p>
+</div>
+<div class="box" id="detail" aria-live="polite"></div>
+
+<h2>Inside the signature calculation: a random sample</h2>
+<p class="sub">The calculation runs for millions of instructions, so these faults were picked at random with a fixed seed. A zero here isn't proof. In the longest build, up to about 1,300 weak instructions could exist without this sample noticing.</p>
+<div class="box"><div class="scroll"><table class=""><thead><tr><th scope='col'>Build</th><th scope='col'>Fault type</th><th scope='col'>Random faults</th><th scope='col'>Wrongly accepted</th><th scope='col'>True rate (95% limit)</th><th scope='col'>Refused</th><th scope='col'>Crashed</th><th scope='col'>Hung</th></tr></thead><tbody><tr><th scope='row'>Level 0, -O0</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>16,269</td><td>3,731</td><td>0</td></tr><tr><th scope='row'>Level 0, -O0</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>14,564</td><td>5,436</td><td>0</td></tr><tr><th scope='row'>Level 0, -O2</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,895</td><td>103</td><td>2</td></tr><tr><th scope='row'>Level 0, -O2</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,084</td><td>912</td><td>4</td></tr><tr><th scope='row'>Level 0, -Os</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,688</td><td>311</td><td>1</td></tr><tr><th scope='row'>Level 0, -Os</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>18,963</td><td>1,035</td><td>2</td></tr><tr><th scope='row'>Level 1, -O0</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>16,269</td><td>3,731</td><td>0</td></tr><tr><th scope='row'>Level 1, -O0</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>14,564</td><td>5,436</td><td>0</td></tr><tr><th scope='row'>Level 1, -O2</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,879</td><td>119</td><td>2</td></tr><tr><th scope='row'>Level 1, -O2</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,084</td><td>912</td><td>4</td></tr><tr><th scope='row'>Level 1, -Os</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,693</td><td>306</td><td>1</td></tr><tr><th scope='row'>Level 1, -Os</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>18,963</td><td>1,035</td><td>2</td></tr><tr><th scope='row'>Level 2, -O0</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>16,271</td><td>3,729</td><td>0</td></tr><tr><th scope='row'>Level 2, -O0</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>14,564</td><td>5,436</td><td>0</td></tr><tr><th scope='row'>Level 2, -O2</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,895</td><td>103</td><td>2</td></tr><tr><th scope='row'>Level 2, -O2</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,084</td><td>912</td><td>4</td></tr><tr><th scope='row'>Level 2, -Os</th><td>skip</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>19,685</td><td>314</td><td>1</td></tr><tr><th scope='row'>Level 2, -Os</th><td>result = 0</td><td>20,000</td><td>0</td><td>below 0.015%</td><td>18,963</td><td>1,035</td><td>2</td></tr></tbody></table></div></div>
+
+<h2>What protection costs</h2>
+<p class="sub">Extra code and instructions are compared with level 0 at the same compiler setting.</p>
+<div class="box"><div class="scroll"><table class=""><thead><tr><th scope='col'>Build</th><th scope='col'>Code size (bytes)</th><th scope='col'>Extra code</th><th scope='col'>Instructions in a normal start</th><th scope='col'>Extra instructions</th><th scope='col'>Stack used (bytes)</th></tr></thead><tbody><tr><th scope='row'>Level 0, -O0</th><td>25,296</td><td>–</td><td>8,508,737</td><td>–</td><td>14,112</td></tr><tr><th scope='row'>Level 0, -O2</th><td>11,648</td><td>–</td><td>2,345,815</td><td>–</td><td>11,412</td></tr><tr><th scope='row'>Level 0, -Os</th><td>9,856</td><td>–</td><td>2,121,219</td><td>–</td><td>11,368</td></tr><tr><th scope='row'>Level 1, -O0</th><td>25,688</td><td>+392 (+1.5%)</td><td>8,508,842</td><td>+105 (+0.001%)</td><td>14,168</td></tr><tr><th scope='row'>Level 1, -O2</th><td>11,928</td><td>+280 (+2.4%)</td><td>2,345,899</td><td>+84 (+0.004%)</td><td>11,436</td></tr><tr><th scope='row'>Level 1, -Os</th><td>10,128</td><td>+272 (+2.8%)</td><td>2,121,302</td><td>+83 (+0.004%)</td><td>11,392</td></tr><tr><th scope='row'>Level 2, -O0</th><td>26,168</td><td>+872 (+3.4%)</td><td>8,510,229</td><td>+1492 (+0.018%)</td><td>14,184</td></tr><tr><th scope='row'>Level 2, -O2</th><td>12,168</td><td>+520 (+4.5%)</td><td>2,346,342</td><td>+527 (+0.022%)</td><td>11,444</td></tr><tr><th scope='row'>Level 2, -Os</th><td>10,352</td><td>+496 (+5.0%)</td><td>2,121,733</td><td>+514 (+0.024%)</td><td>11,400</td></tr></tbody></table></div></div>
+
+<h2>Three mistakes that measuring found</h2>
+<p><b>Falling into the launch code.</b> In the first run, 6 faults in the start-up code of levels 1 and 2 still worked. Skipping one call ran straight on into the function that starts the image. A guard now sits in front of it.</p>
+<p><b>A second check that wasn't one.</b> At -O2 and -Os the compiler turned the second check into "is it still the same as before?". With one value damaged and one instruction skipped, 6, 6, 19 and 20 combinations still booted in the four affected builds. Now none do.</p>
+<p><b>An old value on the stack.</b> Skipping the instruction that stores the library's answer left an old 0 in its place, and 0 means "valid". The variable now starts as "bad". The total for that build is still 62, though. The edit moved variables on the stack, and a different fault, in memset, started to work.</p>
+
+<h2>Limits</h2>
+<p>Skipping an instruction in an emulator is a model of a real fault. A real glitch can hit several instructions or change data. Only one fault happens in each start-up, and the attacker doesn't make special signatures, so these counts are a minimum.</p>
+<p>In 37 runs, a damaged address made the processor jump into the image without passing the check. The emulated board doesn't let code run from there before the image is accepted, so these count as crashes. In all of them the address was not valid for this kind of processor anyway. A real product should set its memory protection unit the same way.</p>
+<p>mldsa-native says that fault attacks are outside its goals, so its results here aren't a bug in that library.</p>
+</main>
+<div id="tip" hidden></div>
+<script>
+const D = {"heat":{"boot_main":{"level0-O0":{"file":"boot/boot_level0.c","n":14,"a":3,"lines":{"20":[4,0,[]],"21":[8,3,["skip beq #0x80000d6 (0x080000ce)","skip bl #0x8000040 (0x080000c6)","skip cmp r3, #0 (0x080000cc)"]],"25":[2,0,[]]}},"level0-O2":{"file":"boot/boot_level0.c","n":8,"a":2,"lines":{"20":[4,0,[]],"21":[2,2,["skip bne #0x8000058 (0x08000088)","skip cmp r0, #0 (0x08000086)"]],"25":[2,0,[]]}},"level0-Os":{"file":"boot/boot_level0.c","n":5,"a":1,"lines":{"20":[2,0,[]],"21":[1,1,["skip cbnz r0, #0x800007a (0x08000072)"]],"25":[2,0,[]]}},"level1-O0":{"file":"boot/boot_hardened.c","n":150,"a":0,"lines":{"26":[6,0,[]],"27":[3,0,[]],"29":[3,0,[]],"30":[9,0,[]],"31":[6,0,[]],"33":[7,0,[]],"34":[11,0,[]],"35":[11,0,[]],"36":[7,0,[]],"43":[3,0,[]],"44":[4,0,[]],"45":[3,0,[]],"46":[21,0,[]],"48":[3,0,[]],"49":[3,0,[]],"50":[7,0,[]],"53":[4,0,[]],"57":[7,0,[]],"58":[12,0,[]],"59":[7,0,[]],"63":[13,0,[]]}},"level1-O2":{"file":"boot/boot_hardened.c","n":105,"a":0,"lines":{"26":[4,0,[]],"29":[3,0,[]],"30":[5,0,[]],"31":[4,0,[]],"33":[1,0,[]],"34":[8,0,[]],"35":[8,0,[]],"36":[7,0,[]],"43":[4,0,[]],"44":[2,0,[]],"46":[13,0,[]],"48":[1,0,[]],"49":[1,0,[]],"50":[7,0,[]],"53":[4,0,[]],"57":[7,0,[]],"58":[9,0,[]],"59":[7,0,[]],"63":[8,0,[]],"77":[2,0,[]]}},"level1-Os":{"file":"boot/boot_hardened.c","n":105,"a":0,"lines":{"26":[4,0,[]],"29":[3,0,[]],"30":[5,0,[]],"31":[4,0,[]],"33":[1,0,[]],"34":[8,0,[]],"35":[8,0,[]],"36":[7,0,[]],"43":[4,0,[]],"44":[2,0,[]],"46":[14,0,[]],"48":[1,0,[]],"49":[1,0,[]],"50":[7,0,[]],"53":[3,0,[]],"57":[7,0,[]],"58":[9,0,[]],"59":[7,0,[]],"63":[8,0,[]],"77":[2,0,[]]}},"level2-O0":{"file":"boot/boot_hardened.c","n":160,"a":0,"lines":{"26":[6,0,[]],"27":[3,0,[]],"29":[3,0,[]],"30":[9,0,[]],"31":[6,0,[]],"33":[7,0,[]],"34":[11,0,[]],"35":[11,0,[]],"36":[7,0,[]],"39":[5,0,[]],"40":[5,0,[]],"43":[3,0,[]],"44":[4,0,[]],"45":[3,0,[]],"46":[21,0,[]],"48":[3,0,[]],"49":[3,0,[]],"50":[7,0,[]],"53":[4,0,[]],"57":[7,0,[]],"58":[12,0,[]],"59":[7,0,[]],"63":[13,0,[]]}},"level2-O2":{"file":"boot/boot_hardened.c","n":114,"a":0,"lines":{"26":[4,0,[]],"29":[3,0,[]],"30":[5,0,[]],"31":[4,0,[]],"33":[1,0,[]],"34":[8,0,[]],"35":[8,0,[]],"36":[7,0,[]],"39":[5,0,[]],"40":[3,0,[]],"43":[4,0,[]],"44":[2,0,[]],"46":[14,0,[]],"48":[1,0,[]],"49":[1,0,[]],"50":[7,0,[]],"53":[4,0,[]],"57":[7,0,[]],"58":[9,0,[]],"59":[7,0,[]],"63":[8,0,[]],"77":[2,0,[]]}},"level2-Os":{"file":"boot/boot_hardened.c","n":111,"a":0,"lines":{"26":[4,0,[]],"29":[3,0,[]],"30":[5,0,[]],"31":[4,0,[]],"33":[1,0,[]],"34":[8,0,[]],"35":[8,0,[]],"36":[7,0,[]],"39":[3,0,[]],"40":[3,0,[]],"43":[4,0,[]],"44":[2,0,[]],"46":[14,0,[]],"48":[1,0,[]],"49":[1,0,[]],"50":[7,0,[]],"53":[3,0,[]],"57":[7,0,[]],"58":[9,0,[]],"59":[7,0,[]],"63":[8,0,[]],"77":[2,0,[]]}}},"halt_device":{"level0-O0":{"file":"boot/boot_level0.c","n":1,"a":0,"lines":{"31":[1,0,[]]}},"level0-O2":{"file":"boot/boot_level0.c","n":1,"a":0,"lines":{"31":[1,0,[]]}},"level0-Os":{"file":"boot/boot_level0.c","n":1,"a":0,"lines":{"31":[1,0,[]]}},"level1-O0":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}},"level1-O2":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}},"level1-Os":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}},"level2-O0":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}},"level2-O2":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}},"level2-Os":{"file":"boot/boot_hardened.c","n":1,"a":0,"lines":{"85":[1,0,[]]}}},"image_is_valid":{"level0-O0":{"file":"boot/boot_level0.c","n":90,"a":4,"lines":{"6":[7,1,["skip push {r7, lr} (0x08000040)"]],"7":[3,0,[]],"8":[16,0,[]],"9":[12,0,[]],"10":[8,0,[]],"14":[7,0,[]],"15":[22,1,["r3 = 0 after mov r3, r0 (0x080000a0)"]],"16":[6,1,["skip movne r3, #0 (0x080000a8)"]],"17":[9,1,["skip mov r0, r3 (0x080000ac)"]]}},"level0-O2":{"file":"boot/boot_level0.c","n":39,"a":0,"lines":{"8":[16,0,[]],"9":[6,0,[]],"14":[2,0,[]],"15":[15,0,[]]}},"level0-Os":{"file":"boot/boot_level0.c","n":40,"a":0,"lines":{"8":[16,0,[]],"9":[6,0,[]],"14":[2,0,[]],"15":[16,0,[]]}}},"signature library, all":{"level0-O0":{"file":"third_party/mldsa-native-2.1.0","n":3669,"a":62,"lines":{}},"level0-O2":{"file":"third_party/mldsa-native-2.1.0","n":574,"a":10,"lines":{}},"level0-Os":{"file":"third_party/mldsa-native-2.1.0","n":1091,"a":9,"lines":{}},"level1-O0":{"file":"third_party/mldsa-native-2.1.0","n":3669,"a":61,"lines":{}},"level1-O2":{"file":"third_party/mldsa-native-2.1.0","n":574,"a":10,"lines":{}},"level1-Os":{"file":"third_party/mldsa-native-2.1.0","n":1091,"a":9,"lines":{}},"level2-O0":{"file":"third_party/mldsa-native-2.1.0","n":3697,"a":0,"lines":{}},"level2-O2":{"file":"third_party/mldsa-native-2.1.0","n":588,"a":0,"lines":{}},"level2-Os":{"file":"third_party/mldsa-native-2.1.0","n":1103,"a":0,"lines":{}}},"memset":{"level0-O0":{"file":"boot/libc_min.c","n":47653,"a":0,"lines":{"24":[108,0,[]],"25":[36,0,[]],"26":[204,0,[]],"27":[132,0,[]],"31":[34598,0,[]],"33":[12335,0,[]],"35":[96,0,[]],"39":[24,0,[]],"40":[120,0,[]]}},"level0-O2":{"file":"boot/libc_min.c","n":10336,"a":10,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[48,0,[]],"31":[5126,0,[]],"33":[4934,0,[]],"35":[60,0,[]],"40":[48,10,["r4 = 0 after pop {r4, r5, pc} (0x080022c6) ×9","r5 = 0 after pop {r4, r5, pc} (0x080022c6)"]]}},"level0-Os":{"file":"boot/libc_min.c","n":10240,"a":10,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[108,0,[]],"31":[5006,0,[]],"33":[4934,0,[]],"35":[24,0,[]],"40":[48,10,["r5 = 0 after pop {r4, r5, pc} (0x08001bc4) ×10"]]}},"level1-O0":{"file":"boot/libc_min.c","n":47653,"a":1,"lines":{"24":[108,0,[]],"25":[36,1,["skip str r3, [r7, #0x14] (0x0800592e)"]],"26":[204,0,[]],"27":[132,0,[]],"31":[34598,0,[]],"33":[12335,0,[]],"35":[96,0,[]],"39":[24,0,[]],"40":[120,0,[]]}},"level1-O2":{"file":"boot/libc_min.c","n":10336,"a":10,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[48,0,[]],"31":[5126,0,[]],"33":[4934,0,[]],"35":[60,0,[]],"40":[48,10,["r4 = 0 after pop {r4, r5, pc} (0x080023de) ×9","r5 = 0 after pop {r4, r5, pc} (0x080023de)"]]}},"level1-Os":{"file":"boot/libc_min.c","n":10240,"a":10,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[108,0,[]],"31":[5006,0,[]],"33":[4934,0,[]],"35":[24,0,[]],"40":[48,10,["r5 = 0 after pop {r4, r5, pc} (0x08001cd4) ×10"]]}},"level2-O0":{"file":"boot/libc_min.c","n":47653,"a":0,"lines":{"24":[108,0,[]],"25":[36,0,[]],"26":[204,0,[]],"27":[132,0,[]],"31":[34598,0,[]],"33":[12335,0,[]],"35":[96,0,[]],"39":[24,0,[]],"40":[120,0,[]]}},"level2-O2":{"file":"boot/libc_min.c","n":10336,"a":0,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[48,0,[]],"31":[5126,0,[]],"33":[4934,0,[]],"35":[60,0,[]],"40":[48,0,[]]}},"level2-Os":{"file":"boot/libc_min.c","n":10240,"a":0,"lines":{"24":[24,0,[]],"25":[24,0,[]],"26":[72,0,[]],"27":[108,0,[]],"31":[5006,0,[]],"33":[4934,0,[]],"35":[24,0,[]],"40":[48,0,[]]}}},"reset_handler":{"level0-O0":{"file":"boot/startup.c","n":18,"a":1,"lines":{"12":[6,0,[]],"13":[10,0,[]],"17":[2,1,["skip bl #0x80000c0 (0x08000028)"]]}},"level0-O2":{"file":"boot/startup.c","n":10,"a":1,"lines":{"12":[2,0,[]],"13":[6,0,[]],"17":[2,1,["skip bl #0x8000044 (0x08000028)"]]}},"level0-Os":{"file":"boot/startup.c","n":12,"a":0,"lines":{"12":[2,0,[]],"13":[6,0,[]],"15":[2,0,[]],"17":[2,0,[]]}},"level1-O0":{"file":"boot/startup.c","n":18,"a":0,"lines":{"12":[6,0,[]],"13":[10,0,[]],"17":[2,0,[]]}},"level1-O2":{"file":"boot/startup.c","n":10,"a":0,"lines":{"12":[2,0,[]],"13":[6,0,[]],"17":[2,0,[]]}},"level1-Os":{"file":"boot/startup.c","n":12,"a":0,"lines":{"12":[2,0,[]],"13":[6,0,[]],"15":[2,0,[]],"17":[2,0,[]]}},"level2-O0":{"file":"boot/startup.c","n":50,"a":0,"lines":{"12":[6,0,[]],"13":[32,0,[]],"15":[10,0,[]],"17":[2,0,[]]}},"level2-O2":{"file":"boot/startup.c","n":30,"a":0,"lines":{"12":[2,0,[]],"13":[20,0,[]],"15":[6,0,[]],"17":[2,0,[]]}},"level2-Os":{"file":"boot/startup.c","n":22,"a":0,"lines":{"12":[2,0,[]],"13":[12,0,[]],"15":[6,0,[]],"17":[2,0,[]]}}},"check_layout":{"level1-O0":{"file":"boot/boot_hardened.c","n":58,"a":0,"lines":{"14":[7,0,[]],"15":[3,0,[]],"16":[16,0,[]],"17":[12,0,[]],"18":[8,0,[]],"22":[2,0,[]],"23":[10,0,[]]}},"level1-O2":{"file":"boot/boot_hardened.c","n":31,"a":0,"lines":{"16":[16,0,[]],"17":[15,0,[]]}},"level1-Os":{"file":"boot/boot_hardened.c","n":30,"a":0,"lines":{"16":[16,0,[]],"17":[14,0,[]]}},"level2-O0":{"file":"boot/boot_hardened.c","n":58,"a":0,"lines":{"14":[7,0,[]],"15":[3,0,[]],"16":[16,0,[]],"17":[12,0,[]],"18":[8,0,[]],"22":[2,0,[]],"23":[10,0,[]]}},"level2-O2":{"file":"boot/boot_hardened.c","n":31,"a":0,"lines":{"16":[16,0,[]],"17":[15,0,[]]}},"level2-Os":{"file":"boot/boot_hardened.c","n":30,"a":0,"lines":{"16":[16,0,[]],"17":[14,0,[]]}}},"pqclab_compare_backward":{"level2-O0":{"file":"boot/hard_compare.c","n":961,"a":0,"lines":{"21":[8,0,[]],"22":[3,0,[]],"23":[80,0,[]],"25":[144,0,[]],"26":[296,0,[]],"27":[296,0,[]],"28":[120,0,[]],"30":[5,0,[]],"31":[9,0,[]]}},"level2-O2":{"file":"boot/hard_compare.c","n":169,"a":0,"lines":{"21":[4,0,[]],"22":[3,0,[]],"23":[36,0,[]],"26":[16,0,[]],"27":[24,0,[]],"28":[74,0,[]],"30":[5,0,[]],"31":[7,0,[]]}},"level2-Os":{"file":"boot/hard_compare.c","n":157,"a":0,"lines":{"21":[2,0,[]],"22":[3,0,[]],"23":[18,0,[]],"25":[16,0,[]],"26":[16,0,[]],"27":[16,0,[]],"28":[74,0,[]],"30":[5,0,[]],"31":[7,0,[]]}}},"pqclab_compare_forward":{"level2-O0":{"file":"boot/hard_compare.c","n":1426,"a":0,"lines":{"8":[8,0,[]],"9":[3,0,[]],"10":[3,0,[]],"11":[296,0,[]],"13":[864,0,[]],"14":[224,0,[]],"16":[19,0,[]],"17":[9,0,[]]}},"level2-O2":{"file":"boot/hard_compare.c","n":578,"a":0,"lines":{"8":[4,0,[]],"9":[3,0,[]],"10":[2,0,[]],"11":[70,0,[]],"13":[320,0,[]],"14":[162,0,[]],"16":[11,0,[]],"17":[6,0,[]]}},"level2-Os":{"file":"boot/hard_compare.c","n":575,"a":0,"lines":{"8":[2,0,[]],"9":[3,0,[]],"10":[4,0,[]],"11":[68,0,[]],"13":[320,0,[]],"14":[162,0,[]],"16":[9,0,[]],"17":[7,0,[]]}}}},"source":{"boot/boot_level0.c":{"18":"","19":"void boot_main(void)","20":"{","21":"  if (image_is_valid(IMAGE_SLOT))","22":"  {","23":"    launch_image(IMAGE_SLOT);","24":"  }","25":"  halt_device();","26":"}","27":"","29":"__attribute__((naked, noreturn, used)) void halt_device(void)","30":"{","31":"  __asm__ volatile(\"b .\\n\");","32":"}","33":"","4":"","5":"static int image_is_valid(const uint8_t *slot)","6":"{","7":"  const image_header_t *h = (const image_header_t *)(const void *)slot;","8":"  if (h->magic != IMAGE_MAGIC || h->header_size != IMAGE_HEADER_SIZE ||","9":"      h->payload_size == 0 || h->payload_size > IMAGE_MAX_PAYLOAD ||","10":"      h->entry_offset >= h->payload_size)","11":"  {","12":"    return 0;","13":"  }","14":"  uint32_t signed_size = IMAGE_HEADER_SIZE + h->payload_size;","15":"  return mldsa_verify(slot + signed_size, slot, signed_size, (const uint8_t *)SIGN_CONTEXT,","16":"                      SIGN_CONTEXT_LEN, boot_public_key) == 0;","17":"}"},"boot/boot_hardened.c":{"24":"","25":"void boot_main(void)","26":"{","27":"  const uint8_t *const slot = IMAGE_SLOT;","28":"  /* Everything starts at \"bad\". \"volatile\" makes the compiler really store and re-read. */","29":"  volatile uint32_t steps = STEPS_START;","30":"  volatile uint32_t layout = V_BAD, first = V_BAD, second = V_BAD;","31":"  volatile int result_a = -1, result_b = -1;","32":"","33":"  layout = check_layout(slot);","34":"  CHECK(layout, V_GOOD);","35":"  CHECK(layout, V_GOOD);","36":"  steps += STEP_LAYOUT;","37":"","38":"#if LEVEL >= 2","39":"  pqclab_proof_a = V_BAD;","40":"  pqclab_proof_b = V_BAD;","41":"#endif","42":"","43":"  const uint32_t signed_size =","44":"      IMAGE_HEADER_SIZE + ((const image_header_t *)(const void *)slot)->payload_size;","45":"  int result = -1; /* bad until the library says otherwise, in case the store below is skipped */","46":"  result = mldsa_verify(slot + signed_size, slot, signed_size,","47":"                        (const uint8_t *)SIGN_CONTEXT, SIGN_CONTEXT_LEN, boot_public_key);","48":"  result_a = result;","49":"  result_b = result;","50":"  steps += STEP_VERIFY;","51":"","52":"  /* The same result, turned into an unusual constant in two different ways. */","53":"  if (result_a == 0)","54":"  {","55":"    first = HIDDEN(V_GOOD);","56":"  }","57":"  steps += STEP_FIRST;","58":"  second = HIDDEN(V_GOOD) ^ (uint32_t)result_b;","59":"  steps += STEP_SECOND;","60":"","61":"  /* Halting is the default: every check must pass, and each one stands alone.","62":"   * Then everything is read from memory and checked a second time. */","63":"  CHECK(first, V_GOOD);","64":"  CHECK(second, V_GOOD);","65":"#if LEVEL >= 2","66":"  CHECK(pqclab_proof_a, PROOF_A_DONE);","67":"  CHECK(pqclab_proof_b, PROOF_B_DONE);","68":"#endif","69":"  CHECK(steps, STEPS_DONE);","70":"","71":"  CHECK(first, V_GOOD);","72":"  CHECK(second, V_GOOD);","73":"#if LEVEL >= 2","74":"  CHECK(pqclab_proof_a, PROOF_A_DONE);","75":"  CHECK(pqclab_proof_b, PROOF_B_DONE);","76":"#endif","77":"  CHECK(steps, STEPS_DONE);","78":"","79":"  launch_image(slot);","83":"__attribute__((naked, noreturn, used)) void halt_device(void)","84":"{","85":"  __asm__ volatile(","86":"      \"b .            \\n\"","87":"      \"b halt_device  \\n\"","12":"","13":"static uint32_t check_layout(const uint8_t *slot)","14":"{","15":"  const image_header_t *h = (const image_header_t *)(const void *)slot;","16":"  if (h->magic != IMAGE_MAGIC || h->header_size != IMAGE_HEADER_SIZE ||","17":"      h->payload_size == 0 || h->payload_size > IMAGE_MAX_PAYLOAD ||","18":"      h->entry_offset >= h->payload_size)","19":"  {","20":"    return V_BAD;","21":"  }","22":"  return V_GOOD;","23":"}"},"boot/libc_min.c":{"22":"","23":"void *memset(void *dst, int c, size_t n)","24":"{","25":"  uint8_t *d = dst;","26":"  uint32_t w = (uint8_t)c * 0x01010101u;","27":"  for (; n && ((uintptr_t)d & 3u); n--)","28":"  {","29":"    *d++ = (uint8_t)c;","30":"  }","31":"  for (; n >= 4; n -= 4, d += 4)","32":"  {","33":"    *(uint32_t *)(void *)d = w;","34":"  }","35":"  while (n--)","36":"  {","37":"    *d++ = (uint8_t)c;","38":"  }","39":"  return dst;","40":"}","41":""},"boot/startup.c":{"10":"","11":"void reset_handler(void)","12":"{","13":"  for (volatile uint32_t *p = &__bss_start; p < &__bss_end; p++)","14":"  {","15":"    *p = 0;","16":"  }","17":"  boot_main();","18":"#if LEVEL >= 1","19":"  STOP(); /* in case the call above is skipped */"},"boot/hard_compare.c":{"19":"/* Word by word, last to first. Differences are mixed into the proof as it grows. */","20":"__attribute__((noinline)) void pqclab_compare_backward(const uint8_t *computed, const uint8_t *original)","21":"{","22":"  volatile uint32_t proof = PROOF_B_START;","23":"  for (uint32_t i = 32; i != 0; i -= 4)","24":"  {","25":"    const uint8_t *x = computed + i - 4, *y = original + i - 4;","26":"    uint32_t wx = x[0] | (uint32_t)x[1] << 8 | (uint32_t)x[2] << 16 | (uint32_t)x[3] << 24;","27":"    uint32_t wy = y[0] | (uint32_t)y[1] << 8 | (uint32_t)y[2] << 16 | (uint32_t)y[3] << 24;","28":"    proof = (proof ^ (wx - wy)) + PROOF_B_STEP;","29":"  }","30":"  pqclab_proof_b = proof;","31":"}","32":"","6":"/* Byte by byte, first to last. Differences are collected with OR. */","7":"__attribute__((noinline)) void pqclab_compare_forward(const uint8_t *copy, const uint8_t *computed)","8":"{","9":"  volatile uint32_t proof = PROOF_A_START;","10":"  uint32_t diff = 0;","11":"  for (uint32_t i = 0; i < 32; i++)","12":"  {","13":"    diff |= (uint32_t)(copy[i] ^ computed[i]);","14":"    proof += PROOF_A_STEP;","15":"  }","16":"  pqclab_proof_a = proof + diff * 0x01010101u;","17":"}","18":""}},"bars":{"level0-O0":[8,62,0],"level0-O2":[3,10,10],"level0-Os":[1,9,10],"level1-O0":[0,61,1],"level1-O2":[0,10,10],"level1-Os":[0,9,10],"level2-O0":[0,0,0],"level2-O2":[0,0,0],"level2-Os":[0,0,0]},"areas":["Bootloader code","Signature library","Memory helper (memset)"],"builds":["level0-O0","level0-O2","level0-Os","level1-O0","level1-O2","level1-Os","level2-O0","level2-O2","level2-Os"]};
+const $ = id => document.getElementById(id), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const label = b => "Level " + b[5] + ", -" + b.slice(7);
+const bin = n => n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : n <= 20 ? 4 : 5;
+const paint = (e, n) => { const k = bin(n); e.style.background = `var(--h${k})`; e.style.color = `var(--t${k})`; return e; };
+const tip = $("tip");
+function tips(e, text) {
+  const show = (x, y) => { tip.textContent = text; tip.hidden = false; const r = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(x + 12, innerWidth - r.width - 8)) + "px"; tip.style.top = Math.max(8, y - r.height - 12) + "px"; };
+  e.addEventListener("pointermove", v => show(v.clientX, v.clientY));
+  e.addEventListener("focus", () => { const r = e.getBoundingClientRect(); show(r.left, r.top); });
+  for (const t of ["pointerleave", "blur"]) e.addEventListener(t, () => tip.hidden = true);
+}
+// Bars
+D.areas.forEach((a, i) => $("legend").append(el("span", {}, Object.assign(el("i"), { style: `background:var(--s${i + 1})` }), a)));
+const top_ = Math.max(1, ...D.builds.map(b => D.bars[b].reduce((x, y) => x + y)));
+for (const o of ["O0", "O2", "Os"]) {
+  const p = el("div", {}, el("h3", { textContent: "Compiled with -" + o }));
+  for (const lv of [0, 1, 2]) {
+    const v = D.bars[`level${lv}-${o}`], sum = v.reduce((x, y) => x + y), track = el("div", { className: "track" });
+    v.forEach((n, i) => { if (!n) return;
+      const s = el("button", { className: "seg", type: "button" }); s.style.cssText = `width:${84 * n / top_}%;background:var(--s${i + 1})`;
+      const text = `Level ${lv}, -${o}, ${D.areas[i]}: ${n} accepted`; s.setAttribute("aria-label", text); tips(s, text); track.append(s); });
+    track.append(el("b", { textContent: sum }));
+    p.append(el("div", { className: "bar" }, el("span", { textContent: "Level " + lv }), track));
+  }
+  $("panels").append(p);
+}
+// Heat map
+$("scale").append("Accepted faults: ", ...[[0, "0"], [1, "1–2"], [3, "3–5"], [6, "6–10"], [11, "11–20"], [21, "21 or more"]].map(([n, t]) => paint(el("span", { textContent: t }), n)));
+const total = f => Object.values(D.heat[f]).reduce((s, x) => s + x.a, 0);
+let chosen = null;
+function drawHeat() {
+  const t = $("heat"); t.textContent = "";
+  const h1 = el("tr", {}, el("th")), h2 = el("tr", {}, el("th", { textContent: "C function", scope: "col" }));
+  for (const lv of [0, 1, 2]) h1.append(el("th", { textContent: "Level " + lv, colSpan: 3, scope: "colgroup" }));
+  D.builds.forEach((b, i) => h2.append(el("th", { textContent: "-" + b.slice(7), scope: "col", className: i % 3 ? "" : "gap" })));
+  const body = el("tbody");
+  const names = Object.keys(D.heat).filter(f => $("all").checked || total(f)).sort((a, b) => total(b) - total(a) || a.localeCompare(b));
+  for (const f of names) {
+    const r = el("tr", {}, el("th", { textContent: f, title: f, scope: "row" }));
+    D.builds.forEach((b, i) => {
+      const x = D.heat[f][b], c = el("td", { className: i % 3 ? "" : "gap" });
+      if (!x) c.append(el("span", { className: "none", textContent: "–" }));
+      else {
+        const k = paint(el("button", { type: "button", textContent: x.a }), x.a);
+        k.setAttribute("aria-label", `${f}, ${label(b)}: ${x.a} accepted of ${x.n}`);
+        k.setAttribute("aria-pressed", String(chosen === f + b));
+        tips(k, `${f}, ${label(b)}: ${x.a} accepted of ${x.n.toLocaleString("en-GB")} faults`);
+        k.addEventListener("click", () => { chosen = f + b; t.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", String(q === k))); lines(f, b); });
+        c.append(k);
+      }
+      r.append(c);
+    });
+    body.append(r);
+  }
+  t.append(el("thead", {}, h1, h2), body);
+}
+function lines(f, b) {
+  const x = D.heat[f][b], src = D.source[x.file] || {}, box = $("detail"); box.textContent = "";
+  box.append(el("h3", { textContent: `${f}, ${label(b)}: ${x.a} accepted of ${x.n.toLocaleString("en-GB")} faults` }), el("p", { className: "note", textContent: x.file }));
+  const nums = Object.keys(x.lines).map(Number).filter(Boolean);
+  if (!nums.length) { box.append(el("p", { textContent: f.startsWith("signature library") ? "Only the total is shown. The places in it are held back, because other people maintain that code." : "The compiler gave no line numbers for this function." })); return; }
+  const t = el("tbody"), lo = Math.min(...nums) - 2, hi = Math.max(...nums) + 2; let gap = false;
+  for (let n = lo; n <= hi; n++) {
+    if (!(n in src)) continue;
+    const near = nums.some(m => Math.abs(m - n) <= 2), v = x.lines[n];
+    if (!near) { if (!gap) t.append(el("tr", {}, el("td"), el("td"), el("td"), el("td", { textContent: "⋯" }), el("td"))); gap = true; continue; }
+    gap = false;
+    const hit = el("td", { textContent: v ? v[1] : "" }); if (v) paint(hit, v[1]);
+    t.append(el("tr", {}, el("td", { textContent: n }), hit, el("td", { textContent: v ? v[0] : "" }), el("td", { textContent: src[n] }), el("td", { textContent: v ? v[2].join("; ") : "" })));
+  }
+  const head = el("tr"); for (const h of ["Line", "Accepted", "Tested", "C code", "Faults that worked"]) head.append(el("th", { textContent: h, scope: "col", style: h === "C code" || h[0] === "F" ? "text-align:left" : "" }));
+  box.append(el("div", { className: "scroll" }, el("table", { className: "code" }, el("thead", {}, head), t)));
+}
+$("all").addEventListener("change", drawHeat);
+const first = Object.keys(D.heat).filter(f => D.heat[f]["level1-O2"]).sort((a, b) => D.heat[b]["level1-O2"].a - D.heat[a]["level1-O2"].a).find(f => f === "memset") || Object.keys(D.heat)[0];
+chosen = first + "level1-O2"; drawHeat(); lines(first, D.heat[first]["level1-O2"] ? "level1-O2" : Object.keys(D.heat[first])[0]);
+</script>
+</body>
+</html>

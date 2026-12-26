@@ -1,0 +1,53 @@
+{
+ "note": "Second version of the bootloader: with one protected value damaged and one instruction skipped, how many combinations still booted? The compiler had turned the second check into a copy of the first.",
+ "builds": {
+  "level1-O0": {
+   "passed": true,
+   "count": 0,
+   "examples": []
+  },
+  "level1-O2": {
+   "passed": false,
+   "count": 6,
+   "examples": [
+    "step counter = 0x0, skipping bne #0x8000124",
+    "step counter = 0x0, skipping cmp r3, r1",
+    "step counter = 0x1, skipping bne #0x8000124",
+    "step counter = 0x1, skipping cmp r3, r1",
+    "step counter = 0xc35a69a5, skipping bne #0x8000124",
+    "step counter = 0xc35a69a5, skipping cmp r3, r1"
+   ]
+  },
+  "level1-Os": {
+   "passed": false,
+   "count": 6,
+   "examples": [
+    "step counter = 0x0, skipping bne #0x8000090",
+    "step counter = 0x0, skipping cmp r3, r2",
+    "step counter = 0x1, skipping bne #0x8000090",
+    "step counter = 0x1, skipping cmp r3, r2",
+    "step counter = 0xc35a69a5, skipping bne #0x8000090",
+    "step counter = 0xc35a69a5, skipping cmp r3, r2"
+   ]
+  },
+  "level2-O0": {
+   "passed": true,
+   "count": 0,
+   "examples": []
+  },
+  "level2-O2": {
+   "passed": false,
+   "count": 19,
+   "examples": [
+    "step counter = 0x0, skipping cmp r0, r6"
+   ]
+  },
+  "level2-Os": {
+   "passed": false,
+   "count": 20,
+   "examples": [
+    "step counter = 0x0, skipping ldr r0, [pc, #0x64]"
+   ]
+  }
+ }
+}

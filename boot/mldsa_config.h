@@ -1,0 +1,11 @@
+/* Settings for mldsa-native: ML-DSA-44, verification only, low memory. */
+#ifndef PQCLAB_MLDSA_CONFIG_H
+#define PQCLAB_MLDSA_CONFIG_H
+#define MLD_CONFIG_PARAMETER_SET 44
+#define MLD_CONFIG_NAMESPACE_PREFIX mldsa
+#define MLD_CONFIG_REDUCE_RAM
+#define MLD_CONFIG_NO_KEYPAIR_API
+#define MLD_CONFIG_NO_SIGN_API
+#define MLD_CONFIG_NO_RANDOMIZED_API
+#define MLD_CONFIG_INTERNAL_API_QUALIFIER static
+#endif

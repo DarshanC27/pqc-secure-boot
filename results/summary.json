@@ -1,0 +1,925 @@
+{
+ "builds": {
+  "stage1-O0": {
+   "code": 512,
+   "good": null,
+   "altered": 698,
+   "stack": null,
+   "check": 0,
+   "decision": 0
+  },
+  "stage1-O2": {
+   "code": 412,
+   "good": null,
+   "altered": 225,
+   "stack": null,
+   "check": 0,
+   "decision": 0
+  },
+  "stage1-Os": {
+   "code": 328,
+   "good": null,
+   "altered": 222,
+   "stack": null,
+   "check": 0,
+   "decision": 0
+  },
+  "level0-O0": {
+   "code": 25296,
+   "good": 8508737,
+   "altered": 8508735,
+   "stack": 14112,
+   "check": 59,
+   "decision": 8476615
+  },
+  "level0-O2": {
+   "code": 11648,
+   "good": 2345815,
+   "altered": 2345815,
+   "stack": 11412,
+   "check": 32,
+   "decision": 2337860
+  },
+  "level0-Os": {
+   "code": 9856,
+   "good": 2121219,
+   "altered": 2121217,
+   "stack": 11368,
+   "check": 33,
+   "decision": 2113034
+  },
+  "level1-O0": {
+   "code": 25688,
+   "good": 8508842,
+   "altered": 8508800,
+   "stack": 14168,
+   "check": 102,
+   "decision": 8476658
+  },
+  "level1-O2": {
+   "code": 11928,
+   "good": 2345899,
+   "altered": 2345870,
+   "stack": 11436,
+   "check": 62,
+   "decision": 2337890
+  },
+  "level1-Os": {
+   "code": 10128,
+   "good": 2121302,
+   "altered": 2121272,
+   "stack": 11392,
+   "check": 63,
+   "decision": 2113064
+  },
+  "level2-O0": {
+   "code": 26168,
+   "good": 8510229,
+   "altered": 8510155,
+   "stack": 14184,
+   "check": 128,
+   "decision": 8476684
+  },
+  "level2-O2": {
+   "code": 12168,
+   "good": 2346342,
+   "altered": 2346293,
+   "stack": 11444,
+   "check": 80,
+   "decision": 2337908
+  },
+  "level2-Os": {
+   "code": 10352,
+   "good": 2121733,
+   "altered": 2121683,
+   "stack": 11400,
+   "check": 75,
+   "decision": 2113076
+  }
+ },
+ "exact": {
+  "level0-O0": {
+   "runs": 51445,
+   "area": {
+    "boot": 8,
+    "lib": 62,
+    "help": 0
+   },
+   "kind": {
+    "skip": 34,
+    "zero": 36
+   },
+   "accepted": 70,
+   "rejected": 32513,
+   "crashed": 18861,
+   "hung": 1
+  },
+  "level0-O2": {
+   "runs": 10968,
+   "area": {
+    "boot": 3,
+    "lib": 10,
+    "help": 10
+   },
+   "kind": {
+    "skip": 6,
+    "zero": 17
+   },
+   "accepted": 23,
+   "rejected": 8138,
+   "crashed": 2807,
+   "hung": 0
+  },
+  "level0-Os": {
+   "runs": 11389,
+   "area": {
+    "boot": 1,
+    "lib": 9,
+    "help": 10
+   },
+   "kind": {
+    "skip": 4,
+    "zero": 16
+   },
+   "accepted": 20,
+   "rejected": 8449,
+   "crashed": 2920,
+   "hung": 0
+  },
+  "level1-O0": {
+   "runs": 51549,
+   "area": {
+    "boot": 0,
+    "lib": 61,
+    "help": 1
+   },
+   "kind": {
+    "skip": 27,
+    "zero": 35
+   },
+   "accepted": 62,
+   "rejected": 32614,
+   "crashed": 18872,
+   "hung": 1
+  },
+  "level1-O2": {
+   "runs": 11057,
+   "area": {
+    "boot": 0,
+    "lib": 10,
+    "help": 10
+   },
+   "kind": {
+    "skip": 3,
+    "zero": 17
+   },
+   "accepted": 20,
+   "rejected": 8227,
+   "crashed": 2810,
+   "hung": 0
+  },
+  "level1-Os": {
+   "runs": 11479,
+   "area": {
+    "boot": 0,
+    "lib": 9,
+    "help": 10
+   },
+   "kind": {
+    "skip": 3,
+    "zero": 16
+   },
+   "accepted": 19,
+   "rejected": 8538,
+   "crashed": 2922,
+   "hung": 0
+  },
+  "level2-O0": {
+   "runs": 54006,
+   "area": {
+    "boot": 0,
+    "lib": 0,
+    "help": 0
+   },
+   "kind": {
+    "skip": 0,
+    "zero": 0
+   },
+   "accepted": 0,
+   "rejected": 34561,
+   "crashed": 19444,
+   "hung": 1
+  },
+  "level2-O2": {
+   "runs": 11847,
+   "area": {
+    "boot": 0,
+    "lib": 0,
+    "help": 0
+   },
+   "kind": {
+    "skip": 0,
+    "zero": 0
+   },
+   "accepted": 0,
+   "rejected": 8907,
+   "crashed": 2940,
+   "hung": 0
+  },
+  "level2-Os": {
+   "runs": 12239,
+   "area": {
+    "boot": 0,
+    "lib": 0,
+    "help": 0
+   },
+   "kind": {
+    "skip": 0,
+    "zero": 0
+   },
+   "accepted": 0,
+   "rejected": 9209,
+   "crashed": 3030,
+   "hung": 0
+  }
+ },
+ "sample": {
+  "level0-O0": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 16269,
+    "crashed": 3731,
+    "hung": 0
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 14564,
+    "crashed": 5436,
+    "hung": 0
+   }
+  },
+  "level0-O2": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19895,
+    "crashed": 103,
+    "hung": 2
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 19084,
+    "crashed": 912,
+    "hung": 4
+   }
+  },
+  "level0-Os": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19688,
+    "crashed": 311,
+    "hung": 1
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 18963,
+    "crashed": 1035,
+    "hung": 2
+   }
+  },
+  "level1-O0": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 16269,
+    "crashed": 3731,
+    "hung": 0
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 14564,
+    "crashed": 5436,
+    "hung": 0
+   }
+  },
+  "level1-O2": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19879,
+    "crashed": 119,
+    "hung": 2
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 19084,
+    "crashed": 912,
+    "hung": 4
+   }
+  },
+  "level1-Os": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19693,
+    "crashed": 306,
+    "hung": 1
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 18963,
+    "crashed": 1035,
+    "hung": 2
+   }
+  },
+  "level2-O0": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 16271,
+    "crashed": 3729,
+    "hung": 0
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 14564,
+    "crashed": 5436,
+    "hung": 0
+   }
+  },
+  "level2-O2": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19895,
+    "crashed": 103,
+    "hung": 2
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 19084,
+    "crashed": 912,
+    "hung": 4
+   }
+  },
+  "level2-Os": {
+   "skip": {
+    "accepted": 0,
+    "rejected": 19685,
+    "crashed": 314,
+    "hung": 1
+   },
+   "zero": {
+    "accepted": 0,
+    "rejected": 18963,
+    "crashed": 1035,
+    "hung": 2
+   }
+  }
+ },
+ "stage1": {
+  "stage1-O0": {
+   "accepted": 12,
+   "crashed": 282,
+   "rejected": 954
+  },
+  "stage1-O2": {
+   "accepted": 8,
+   "crashed": 79,
+   "hung": 11,
+   "rejected": 346
+  },
+  "stage1-Os": {
+   "accepted": 8,
+   "crashed": 81,
+   "hung": 3,
+   "rejected": 347
+  }
+ },
+ "campaigns": [
+  {
+   "build": "level0-Os",
+   "region": "check",
+   "population": 2113001,
+   "runs": 40000,
+   "seconds": 128.5903890132904,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level1-Os",
+   "region": "check",
+   "population": 2113001,
+   "runs": 40000,
+   "seconds": 135.28549432754517,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level2-Os",
+   "region": "check",
+   "population": 2113001,
+   "runs": 40000,
+   "seconds": 134.3256072998047,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level0-O2",
+   "region": "check",
+   "population": 2337828,
+   "runs": 40000,
+   "seconds": 216.4311010837555,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level1-O2",
+   "region": "check",
+   "population": 2337828,
+   "runs": 40000,
+   "seconds": 205.13873600959778,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level2-O2",
+   "region": "check",
+   "population": 2337828,
+   "runs": 40000,
+   "seconds": 243.2962384223938,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level0-O0",
+   "region": "check",
+   "population": 8476556,
+   "runs": 40000,
+   "seconds": 789.0110509395599,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level1-O0",
+   "region": "check",
+   "population": 8476556,
+   "runs": 40000,
+   "seconds": 806.4828524589539,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "level2-O0",
+   "region": "check",
+   "population": 8476556,
+   "runs": 40000,
+   "seconds": 781.0382785797119,
+   "workers": 8,
+   "seed": "pqclab-2026"
+  },
+  {
+   "build": "stage1-O0",
+   "region": "all",
+   "population": 699,
+   "runs": 1248,
+   "seconds": 0.07237815856933594,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "stage1-O2",
+   "region": "all",
+   "population": 226,
+   "runs": 444,
+   "seconds": 0.05424094200134277,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "stage1-Os",
+   "region": "all",
+   "population": 223,
+   "runs": 439,
+   "seconds": 0.06360149383544922,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-O0",
+   "region": "before",
+   "population": 59,
+   "runs": 99,
+   "seconds": 2.3836755752563477,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-O0",
+   "region": "decision",
+   "population": 32121,
+   "runs": 51346,
+   "seconds": 7.419657468795776,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-O2",
+   "region": "before",
+   "population": 32,
+   "runs": 53,
+   "seconds": 0.27667713165283203,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-O2",
+   "region": "decision",
+   "population": 7956,
+   "runs": 10915,
+   "seconds": 0.7510638236999512,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-Os",
+   "region": "before",
+   "population": 33,
+   "runs": 54,
+   "seconds": 0.2247791290283203,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level0-Os",
+   "region": "decision",
+   "population": 8184,
+   "runs": 11335,
+   "seconds": 0.7053823471069336,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-O0",
+   "region": "before",
+   "population": 102,
+   "runs": 169,
+   "seconds": 4.347579479217529,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-O0",
+   "region": "decision",
+   "population": 32143,
+   "runs": 51380,
+   "seconds": 8.320110559463501,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-O2",
+   "region": "before",
+   "population": 62,
+   "runs": 100,
+   "seconds": 0.5749075412750244,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-O2",
+   "region": "decision",
+   "population": 7981,
+   "runs": 10957,
+   "seconds": 0.6411843299865723,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-Os",
+   "region": "before",
+   "population": 63,
+   "runs": 102,
+   "seconds": 0.4558999538421631,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level1-Os",
+   "region": "decision",
+   "population": 8209,
+   "runs": 11377,
+   "seconds": 0.6694583892822266,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-O0",
+   "region": "before",
+   "population": 128,
+   "runs": 211,
+   "seconds": 6.233918190002441,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-O0",
+   "region": "decision",
+   "population": 33472,
+   "runs": 53795,
+   "seconds": 7.47371244430542,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-O2",
+   "region": "before",
+   "population": 80,
+   "runs": 129,
+   "seconds": 0.790210485458374,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-O2",
+   "region": "decision",
+   "population": 8386,
+   "runs": 11718,
+   "seconds": 0.7551543712615967,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-Os",
+   "region": "before",
+   "population": 75,
+   "runs": 118,
+   "seconds": 0.48888158798217773,
+   "workers": 6,
+   "seed": ""
+  },
+  {
+   "build": "level2-Os",
+   "region": "decision",
+   "population": 8608,
+   "runs": 12121,
+   "seconds": 1.0638401508331299,
+   "workers": 6,
+   "seed": ""
+  }
+ ],
+ "heat": {
+  "boot_main": {
+   "level0-O0": [
+    14,
+    3
+   ],
+   "level0-O2": [
+    8,
+    2
+   ],
+   "level0-Os": [
+    5,
+    1
+   ],
+   "level1-O0": [
+    150,
+    0
+   ],
+   "level1-O2": [
+    105,
+    0
+   ],
+   "level1-Os": [
+    105,
+    0
+   ],
+   "level2-O0": [
+    160,
+    0
+   ],
+   "level2-O2": [
+    114,
+    0
+   ],
+   "level2-Os": [
+    111,
+    0
+   ]
+  },
+  "halt_device": {
+   "level0-O0": [
+    1,
+    0
+   ],
+   "level0-O2": [
+    1,
+    0
+   ],
+   "level0-Os": [
+    1,
+    0
+   ],
+   "level1-O0": [
+    1,
+    0
+   ],
+   "level1-O2": [
+    1,
+    0
+   ],
+   "level1-Os": [
+    1,
+    0
+   ],
+   "level2-O0": [
+    1,
+    0
+   ],
+   "level2-O2": [
+    1,
+    0
+   ],
+   "level2-Os": [
+    1,
+    0
+   ]
+  },
+  "image_is_valid": {
+   "level0-O0": [
+    90,
+    4
+   ],
+   "level0-O2": [
+    39,
+    0
+   ],
+   "level0-Os": [
+    40,
+    0
+   ]
+  },
+  "signature library, all": {
+   "level0-O0": [
+    3669,
+    62
+   ],
+   "level0-O2": [
+    574,
+    10
+   ],
+   "level0-Os": [
+    1091,
+    9
+   ],
+   "level1-O0": [
+    3669,
+    61
+   ],
+   "level1-O2": [
+    574,
+    10
+   ],
+   "level1-Os": [
+    1091,
+    9
+   ],
+   "level2-O0": [
+    3697,
+    0
+   ],
+   "level2-O2": [
+    588,
+    0
+   ],
+   "level2-Os": [
+    1103,
+    0
+   ]
+  },
+  "memset": {
+   "level0-O0": [
+    47653,
+    0
+   ],
+   "level0-O2": [
+    10336,
+    10
+   ],
+   "level0-Os": [
+    10240,
+    10
+   ],
+   "level1-O0": [
+    47653,
+    1
+   ],
+   "level1-O2": [
+    10336,
+    10
+   ],
+   "level1-Os": [
+    10240,
+    10
+   ],
+   "level2-O0": [
+    47653,
+    0
+   ],
+   "level2-O2": [
+    10336,
+    0
+   ],
+   "level2-Os": [
+    10240,
+    0
+   ]
+  },
+  "reset_handler": {
+   "level0-O0": [
+    18,
+    1
+   ],
+   "level0-O2": [
+    10,
+    1
+   ],
+   "level0-Os": [
+    12,
+    0
+   ],
+   "level1-O0": [
+    18,
+    0
+   ],
+   "level1-O2": [
+    10,
+    0
+   ],
+   "level1-Os": [
+    12,
+    0
+   ],
+   "level2-O0": [
+    50,
+    0
+   ],
+   "level2-O2": [
+    30,
+    0
+   ],
+   "level2-Os": [
+    22,
+    0
+   ]
+  },
+  "check_layout": {
+   "level1-O0": [
+    58,
+    0
+   ],
+   "level1-O2": [
+    31,
+    0
+   ],
+   "level1-Os": [
+    30,
+    0
+   ],
+   "level2-O0": [
+    58,
+    0
+   ],
+   "level2-O2": [
+    31,
+    0
+   ],
+   "level2-Os": [
+    30,
+    0
+   ]
+  },
+  "pqclab_compare_backward": {
+   "level2-O0": [
+    961,
+    0
+   ],
+   "level2-O2": [
+    169,
+    0
+   ],
+   "level2-Os": [
+    157,
+    0
+   ]
+  },
+  "pqclab_compare_forward": {
+   "level2-O0": [
+    1426,
+    0
+   ],
+   "level2-O2": [
+    578,
+    0
+   ],
+   "level2-Os": [
+    575,
+    0
+   ]
+  }
+ }
+}

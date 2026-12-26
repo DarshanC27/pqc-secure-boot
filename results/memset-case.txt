@@ -1,0 +1,13 @@
+How a skipped instruction in memset gets the bad image accepted (level1-O0)
+
+Fault: skip "str r3, [r7, #0x14]" in memset (boot/libc_min.c), at step 8505094,
+while the signature library wipes a 64-byte buffer.
+
+Measured in the emulator, 22 December 2026:
+  normal run   wipes 0x2000fd20 to 0x2000fd5f, 64 bytes   result: refused
+  faulty run   wipes 0x2000fda0 to 0x2000fddf, 64 bytes   result: accepted
+
+The skipped instruction stores the address to wipe. Without it, memset uses an old
+address left on the stack by the wipe before. In a normal run the library reads its
+answer from 0x2000fddc. The faulty run has
+just set that address to 0, and 0 means "valid".

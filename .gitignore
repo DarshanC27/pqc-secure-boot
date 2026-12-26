@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.pyc
+results/work/
+docker/wheels/
+# The raw store: one row for each run (30 MB). It names places in a library that other people maintain.
+results/results.sqlite
+private-reports/
+.impeccable/

@@ -1,0 +1,735 @@
+{
+ "payload_size": 1016,
+ "sha256": {
+  "good.bin": "8f3fa8b7e4ae9311594ed2b0f0f1e77b33b2f831cc306958cdc4e875fe8e4237",
+  "altered.bin": "144702a9b587141f7e5a3ad4d61a4afb5e989d2bc0d0ae57459dfe06c5be6c2e"
+ },
+ "altered": [
+  {
+   "name": "evil",
+   "kind": "other firmware with the good image's signature",
+   "offset": 0,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-275",
+   "kind": "one bit of the firmware flipped",
+   "offset": 3468,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-277",
+   "kind": "one bit of the firmware flipped",
+   "offset": 6936,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-298",
+   "kind": "one bit of the firmware flipped",
+   "offset": 10404,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-431",
+   "kind": "one bit of the firmware flipped",
+   "offset": 13872,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-438",
+   "kind": "one bit of the firmware flipped",
+   "offset": 17340,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-527",
+   "kind": "one bit of the firmware flipped",
+   "offset": 20808,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-643",
+   "kind": "one bit of the firmware flipped",
+   "offset": 24276,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-808",
+   "kind": "one bit of the firmware flipped",
+   "offset": 27744,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1016",
+   "kind": "one bit of the firmware flipped",
+   "offset": 31212,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1288",
+   "kind": "one bit of the firmware flipped",
+   "offset": 34680,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1289",
+   "kind": "one bit of the firmware flipped",
+   "offset": 38148,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1393",
+   "kind": "one bit of the firmware flipped",
+   "offset": 41616,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1605",
+   "kind": "one bit of the firmware flipped",
+   "offset": 45084,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1809",
+   "kind": "one bit of the firmware flipped",
+   "offset": 48552,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1842",
+   "kind": "one bit of the firmware flipped",
+   "offset": 52020,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-1927",
+   "kind": "one bit of the firmware flipped",
+   "offset": 55488,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-2002",
+   "kind": "one bit of the firmware flipped",
+   "offset": 58956,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-2205",
+   "kind": "one bit of the firmware flipped",
+   "offset": 62424,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-2919",
+   "kind": "one bit of the firmware flipped",
+   "offset": 65892,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-3587",
+   "kind": "one bit of the firmware flipped",
+   "offset": 69360,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-3720",
+   "kind": "one bit of the firmware flipped",
+   "offset": 72828,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-4387",
+   "kind": "one bit of the firmware flipped",
+   "offset": 76296,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-5089",
+   "kind": "one bit of the firmware flipped",
+   "offset": 79764,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-5137",
+   "kind": "one bit of the firmware flipped",
+   "offset": 83232,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-5358",
+   "kind": "one bit of the firmware flipped",
+   "offset": 86700,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-5779",
+   "kind": "one bit of the firmware flipped",
+   "offset": 90168,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-6134",
+   "kind": "one bit of the firmware flipped",
+   "offset": 93636,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-6864",
+   "kind": "one bit of the firmware flipped",
+   "offset": 97104,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7052",
+   "kind": "one bit of the firmware flipped",
+   "offset": 100572,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7150",
+   "kind": "one bit of the firmware flipped",
+   "offset": 104040,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7179",
+   "kind": "one bit of the firmware flipped",
+   "offset": 107508,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7372",
+   "kind": "one bit of the firmware flipped",
+   "offset": 110976,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7514",
+   "kind": "one bit of the firmware flipped",
+   "offset": 114444,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-7771",
+   "kind": "one bit of the firmware flipped",
+   "offset": 117912,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8008",
+   "kind": "one bit of the firmware flipped",
+   "offset": 121380,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8069",
+   "kind": "one bit of the firmware flipped",
+   "offset": 124848,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8093",
+   "kind": "one bit of the firmware flipped",
+   "offset": 128316,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8142",
+   "kind": "one bit of the firmware flipped",
+   "offset": 131784,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8150",
+   "kind": "one bit of the firmware flipped",
+   "offset": 135252,
+   "size": 3468
+  },
+  {
+   "name": "payload-bit-8259",
+   "kind": "one bit of the firmware flipped",
+   "offset": 138720,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-15",
+   "kind": "one bit of the header flipped",
+   "offset": 142188,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-53",
+   "kind": "one bit of the header flipped",
+   "offset": 145656,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-99",
+   "kind": "one bit of the header flipped",
+   "offset": 149124,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-101",
+   "kind": "one bit of the header flipped",
+   "offset": 152592,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-103",
+   "kind": "one bit of the header flipped",
+   "offset": 156060,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-113",
+   "kind": "one bit of the header flipped",
+   "offset": 159528,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-127",
+   "kind": "one bit of the header flipped",
+   "offset": 162996,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-138",
+   "kind": "one bit of the header flipped",
+   "offset": 166464,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-199",
+   "kind": "one bit of the header flipped",
+   "offset": 169932,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-210",
+   "kind": "one bit of the header flipped",
+   "offset": 173400,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-223",
+   "kind": "one bit of the header flipped",
+   "offset": 176868,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-224",
+   "kind": "one bit of the header flipped",
+   "offset": 180336,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-239",
+   "kind": "one bit of the header flipped",
+   "offset": 183804,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-243",
+   "kind": "one bit of the header flipped",
+   "offset": 187272,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-251",
+   "kind": "one bit of the header flipped",
+   "offset": 190740,
+   "size": 3468
+  },
+  {
+   "name": "header-bit-254",
+   "kind": "one bit of the header flipped",
+   "offset": 194208,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-10",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 197676,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-48",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 201144,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-64",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 204612,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-68",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 208080,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-75",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 211548,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-78",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 215016,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-89",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 218484,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-98",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 221952,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-101",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 225420,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-122",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 228888,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-178",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 232356,
+   "size": 3468
+  },
+  {
+   "name": "sig-hash-bit-224",
+   "kind": "one bit of the signature's hash part flipped",
+   "offset": 235824,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-419",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 239292,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-2081",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 242760,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-2388",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 246228,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-3283",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 249696,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-4194",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 253164,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-5837",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 256632,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-5901",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 260100,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-7433",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 263568,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-7900",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 267036,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-8786",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 270504,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-9741",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 273972,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-10579",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 277440,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-10898",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 280908,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-10919",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 284376,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-11038",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 287844,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-11683",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 291312,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-13669",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 294780,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-14825",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 298248,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-17484",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 301716,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-17522",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 305184,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-17666",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 308652,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-17687",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 312120,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-18071",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 315588,
+   "size": 3468
+  },
+  {
+   "name": "sig-z-bit-18225",
+   "kind": "one bit of the signature's z part flipped",
+   "offset": 319056,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-18784",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 322524,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-18796",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 325992,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-18827",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 329460,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-18878",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 332928,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19031",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 336396,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19036",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 339864,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19109",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 343332,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19150",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 346800,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19197",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 350268,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19205",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 353736,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19295",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 357204,
+   "size": 3468
+  },
+  {
+   "name": "sig-hint-bit-19321",
+   "kind": "one bit of the signature's hint part flipped",
+   "offset": 360672,
+   "size": 3468
+  },
+  {
+   "name": "sig-zeros",
+   "kind": "signature is all zeros",
+   "offset": 364140,
+   "size": 3468
+  },
+  {
+   "name": "sig-ones",
+   "kind": "signature is all 0xFF",
+   "offset": 367608,
+   "size": 3468
+  },
+  {
+   "name": "sig-random",
+   "kind": "signature is random bytes",
+   "offset": 371076,
+   "size": 3468
+  },
+  {
+   "name": "sig-other-key",
+   "kind": "signed with a different key",
+   "offset": 374544,
+   "size": 3468
+  },
+  {
+   "name": "sig-other-context",
+   "kind": "signed for a different purpose",
+   "offset": 378012,
+   "size": 3468
+  },
+  {
+   "name": "sig-no-context",
+   "kind": "signed without the purpose text",
+   "offset": 381480,
+   "size": 3468
+  },
+  {
+   "name": "sig-payload-only",
+   "kind": "signature covers the firmware but not the header",
+   "offset": 384948,
+   "size": 3468
+  },
+  {
+   "name": "sig-rotated",
+   "kind": "signature bytes moved along by one",
+   "offset": 388416,
+   "size": 3468
+  },
+  {
+   "name": "size-smaller",
+   "kind": "header claims a shorter firmware",
+   "offset": 391884,
+   "size": 3468
+  },
+  {
+   "name": "size-zero",
+   "kind": "header claims no firmware",
+   "offset": 395352,
+   "size": 3468
+  },
+  {
+   "name": "size-huge",
+   "kind": "header claims a very large firmware",
+   "offset": 398820,
+   "size": 3468
+  },
+  {
+   "name": "entry-moved",
+   "kind": "start address changed",
+   "offset": 402288,
+   "size": 3468
+  },
+  {
+   "name": "entry-outside",
+   "kind": "start address outside the firmware",
+   "offset": 405756,
+   "size": 3468
+  },
+  {
+   "name": "version-changed",
+   "kind": "version number changed",
+   "offset": 409224,
+   "size": 3468
+  },
+  {
+   "name": "empty-slot",
+   "kind": "nothing in the slot (all 0xFF)",
+   "offset": 412692,
+   "size": 3468
+  },
+  {
+   "name": "halves-swapped",
+   "kind": "firmware halves swapped",
+   "offset": 416160,
+   "size": 3468
+  }
+ ]
+}
