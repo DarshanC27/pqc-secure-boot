@@ -10,6 +10,7 @@
     {"value": "225,979", "label": "runs in the start-up and decision code: every instruction, in nine builds"},
     {"value": "0.022%", "label": "more instructions for full protection at -O2"}
   ],
+  "levels": [70, 62, 0],
   "steps": [
     "The ARM compiler builds the bootloader at three levels of protection, with three settings each",
     "The signer makes one good image and 121 altered ones",
