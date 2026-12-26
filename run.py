@@ -1,7 +1,7 @@
 """One command for the whole project (Windows, macOS or Linux; needs Python 3 and Docker).
 
   python run.py          everything: build, tests, all fault campaigns, report (about an hour)
-  python run.py quick    the same with a tiny random sample, kept apart in results/work (a few minutes)
+  python run.py quick    the same with a tiny random sample, kept apart in results/work (about 12 minutes)
   python run.py report   only rebuild the report pages from the saved results
   python run.py tests    only the tests
 

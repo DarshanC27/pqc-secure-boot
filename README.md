@@ -20,7 +20,7 @@ You need Docker and Python 3.
 | Command | What it does |
 |---|---|
 | `python run.py` | Everything: builds, tests, every fault campaign and the pages (about an hour) |
-| `python run.py quick` | The same with a tiny random sample, kept apart in `results/work` (a few minutes) |
+| `python run.py quick` | The same with a tiny random sample, kept apart in `results/work` (about 12 minutes on a laptop with little free memory, less with more) |
 | `python run.py tests` | Only the tests |
 | `python run.py report` | Only rebuild the pages from your own saved runs |
 
